@@ -6,7 +6,8 @@
 
 ## Estado Atual
 
-- **Atualizado em:** 2026-11-23. **Fase:** MVP (Fase 1) em uso diário (dogfood); Gate G2 (14 dias consecutivos como único mixer e EQ) em andamento. Histórico consolidado em `main` até PR #23 (`2cf4c92`), mais a rodada atual de marca definitiva ([ADR-0025](../07-decisoes/ADR-0025-ilha-refinada-e-marca-sem-ponto.md)), alvo de build macOS 15.0, auditoria de resiliência e higiene de lançamento público.
+- **Revisão de 22 de dezembro de 2026.** A versão de referência é a [beta v0.1.0-b97](https://github.com/v1nometrics/timbr/releases/tag/v0.1.0-b97), compilada a partir de `dcd8b2b`. O Gate G2 exige 14 dias consecutivos como único mixer e EQ. A conclusão desse teste ainda não foi documentada.
+- **Documentação.** O [guia em português](../../README.pt-BR.md) reúne instalação, testes e o mapa de engenharia. A [apresentação em inglês](../../README.md) mostra as telas nativas e o caminho do áudio.
 - **Funciona e foi verificado:**
   - volume e mudo por app (autoteste E2E com ganho exato: −6,02 / −12,04 / +6,02 / +3,52 dB e mudo em silêncio);
   - mudo à prova de falha: app mudo (ou em 0 %) continua mudo mesmo se o `timbr` encerrar ou sofrer `kill -9` (`timbr-mute-keeper`, ADR-0017; teste auditivo + `selftest_mute_persistence.sh`);
@@ -26,7 +27,7 @@
 - **Pendências honestas:**
   - fechamento das lacunas críticas da [auditoria de resiliência](auditoria-resiliencia-2026-11-23.md) (RES-02 recuperação após reset do `coreaudiod`, RES-03 sleep/wake, RES-04 readback do keeper);
   - RF-0201 (rotear cada app para uma saída diferente), maior lacuna funcional do mixer;
-  - Sparkle 2 e notarização (exigem conta Apple Developer);
+  - assinatura Developer ID e notarização para a distribuição estável. As betas usam o [canal do GitHub Releases](../07-decisoes/ADR-0026-atualizacoes-github-releases.md).
   - now playing, letras, reconhecimento acústico e cenas;
   - bancada E-08/E-09/E-10 com Momentum 4 e AirPods;
   - validação em hardware/VM com macOS 15 real (binário fixado em `15.0`, execução ainda não ensaiada nesse OS);
@@ -38,6 +39,13 @@
 ---
 
 ## Histórico Consolidado
+
+### 2026-12-22 · Apresentação pública e evidências da beta
+
+- **Documentação.** A apresentação em inglês e o guia técnico em português ligam a demonstração do notch ao motor, ao DSP, ao processo de mudo e ao [ensaio de volume por aplicativo](teste-e2e-volume-por-app-2026-11-22.md). Os comandos de revisão agora têm um argumento executável por exemplo.
+- **Imagens.** Renderizações locais de `NotchOverlayView` e `StudioWindow` de `dcd8b2b` via `NSHostingView`, em instância auxiliar com dados de exemplo e sem iniciar a captura. Chrome a 72%, Spotify a 100% e DAC USB ilustram a interface. O ensaio de ganho de novembro continua sendo a fonte dos níveis medidos.
+- **Comprovado nesta revisão.** `./scripts/ci_check.sh` passou localmente, incluindo 20 encerramentos forçados sem dispositivo agregado órfão nem mudança da saída padrão ao final. O SHA-256 do DMG da beta b97 conferiu com o manifesto e `hdiutil verify` validou a imagem. A distribuição permanece `ad-hoc-beta`.
+- **Próximo passo.** Validar recuperação após reinício do serviço de áudio e suspensão. Para distribuir a versão estável, concluir a assinatura Developer ID e a notarização da Apple.
 
 ### 2026-11-26 · Redução de CPU no Equalizador/Mixer (99 % → 15 %) e layout responsivo em 980 pt
 
