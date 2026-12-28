@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 import Foundation
+import ServiceManagement
 import TimbreCore
 import TimbreEngine
 
@@ -10,9 +11,110 @@ func expect(_ condition: @autoclosure () -> Bool, _ msg: String) {
     }
 }
 
+@MainActor
+private final class LoginServiceProbe: LoginItemService {
+    var status: SMAppService.Status = .notRegistered
+    var writes: [Bool] = []
+    var reject = false
+    var needsApproval = false
+
+    func register() throws {
+        writes.append(true)
+        if reject { throw CocoaError(.fileWriteNoPermission) }
+        status = needsApproval ? .requiresApproval : .enabled
+    }
+
+    func unregister() throws {
+        writes.append(false)
+        if reject { throw CocoaError(.fileWriteNoPermission) }
+        status = .notRegistered
+    }
+}
+
+@MainActor
+private func testLoginItems() {
+    let suite = "timbr.tests.login." + UUID().uuidString
+    let preferences = UserDefaults(suiteName: suite)!
+    defer { preferences.removePersistentDomain(forName: suite) }
+    let service = LoginServiceProbe()
+    func launch(_ path: String = "/Applications/Timbr.app", auxiliary: Bool = false) -> LoginItemController {
+        LoginItemController(bundlePath: path, auxiliary: auxiliary, defaults: preferences, service: service)
+    }
+
+    for preview in [launch(auxiliary: true), launch("/Volumes/timbr/Timbr.app"), launch("/tmp/Timbr.app")] {
+        preview.applyDefaultIfNeeded()
+        preview.setEnabled(true)
+        expect(preview.status == nil && service.writes.isEmpty, "Previews and uninstalled copies cannot change login items")
+    }
+
+    let first = launch()
+    expect(first.offersDefault && service.writes.isEmpty, "Offer the default before onboarding finishes without registering yet")
+    first.applyDefaultIfNeeded()
+    expect(first.status == .enabled && service.writes == [true], "Register the installed app on first completed setup")
+    first.applyDefaultIfNeeded()
+    launch().applyDefaultIfNeeded()
+    expect(service.writes == [true], "Replaying onboarding and upgrading must not register twice")
+
+    service.status = .notRegistered
+    first.refresh()
+    expect(first.status == .notRegistered, "Removing timbr in System Settings updates the switch")
+    let next = launch()
+    next.applyDefaultIfNeeded()
+    expect(next.status == .notRegistered && service.writes == [true], "An external removal survives relaunch")
+    next.setEnabled(true)
+    next.setEnabled(false)
+    launch().applyDefaultIfNeeded()
+    expect(service.writes == [true, true, false], "Explicit opt-out persists through updates")
+
+    preferences.removePersistentDomain(forName: suite)
+    service.writes = []
+    launch().applyDefaultIfNeeded(enabled: false)
+    launch().applyDefaultIfNeeded()
+    expect(service.writes.isEmpty, "Declining during setup never registers the login item")
+
+    for existing in [SMAppService.Status.enabled, .requiresApproval] {
+        preferences.removePersistentDomain(forName: suite)
+        service.status = existing
+        let installed = launch()
+        installed.applyDefaultIfNeeded()
+        expect(!installed.offersDefault && installed.status == existing, "Adopt existing system decisions")
+        service.status = .notRegistered
+        launch().applyDefaultIfNeeded()
+        expect(service.writes.isEmpty, "Never override an existing macOS decision on a later launch")
+    }
+
+    preferences.removePersistentDomain(forName: suite)
+    service.needsApproval = true
+    let userCopy = launch(NSHomeDirectory() + "/Applications/Timbr.app")
+    userCopy.applyDefaultIfNeeded()
+    expect(userCopy.status == .requiresApproval && !userCopy.failed, "Pending approval is not an enabled login item")
+    service.needsApproval = false
+    service.status = .enabled
+    userCopy.refresh()
+    expect(userCopy.status == .enabled, "Approval in macOS is reflected without relaunch")
+    service.reject = true
+    userCopy.setEnabled(false)
+    expect(userCopy.failed && userCopy.status == .enabled, "A failed removal must not show a disabled switch")
+    service.reject = false
+    userCopy.setEnabled(false)
+    expect(!userCopy.failed && userCopy.status == .notRegistered, "A successful retry clears the error")
+
+    preferences.removePersistentDomain(forName: suite)
+    service.reject = true
+    let failed = launch()
+    failed.applyDefaultIfNeeded()
+    expect(failed.failed && failed.status == .notRegistered, "A rejected registration stays off")
+    service.reject = false
+    failed.setEnabled(true)
+    expect(!failed.failed && failed.status == .enabled, "Explicit retry after failed setup can enable login")
+    print("  [PASS] Login item defaults, migration, user choices, approval, errors and preview isolation")
+}
+
 @main
 struct TimbreEngineTestRunner {
+    @MainActor
     static func main() {
+        testLoginItems()
         print("[TimbreEngineTests] Running Momentum 4 protocol, HAL & ProcessTap tests...")
 
         // A previous instance can leave a recent or muted row under the same bundle ID.

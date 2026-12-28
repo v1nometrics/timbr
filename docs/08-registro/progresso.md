@@ -6,7 +6,7 @@
 
 ## Estado Atual
 
-- **Revisão de 22 de dezembro de 2026.** A versão de referência é a [beta v0.1.0-b97](https://github.com/v1nometrics/timbr/releases/tag/v0.1.0-b97), compilada a partir de `dcd8b2b`. O Gate G2 exige 14 dias consecutivos como único mixer e EQ. A conclusão desse teste ainda não foi documentada.
+- **Revisão de 28 de dezembro de 2026.** A [página de versões](https://github.com/v1nometrics/timbr/releases) lista as betas. O início automático usa o registro nativo do macOS ([ADR-0028](../07-decisoes/ADR-0028-abrir-ao-iniciar-sessao.md)). O Gate G2 exige 14 dias consecutivos como único mixer e EQ. A conclusão desse teste ainda não foi documentada.
 - **Documentação.** O [guia em português](../../README.pt-BR.md) reúne instalação, testes e o mapa de engenharia. A [apresentação em inglês](../../README.md) mostra as telas nativas e o caminho do áudio.
 - **Funciona e foi verificado:**
   - volume e mudo por app (autoteste E2E com ganho exato: −6,02 / −12,04 / +6,02 / +3,52 dB e mudo em silêncio);
@@ -39,6 +39,14 @@
 ---
 
 ## Histórico Consolidado
+
+### 2026-12-28 · Abrir ao iniciar sessão no Mac
+
+A cópia instalada registra o timbr como item de início ao concluir a introdução, com opção de recusar. Para quem já concluiu a introdução, a migração ocorre uma vez na primeira abertura da versão atualizada. **Estúdio → Ajustes → Geral** permite mudar a opção e abrir a lista do macOS. O [guia de instalação](../instalacao.md#abrir-ao-iniciar-sessão) mostra as duas telas.
+
+**Verificação local.** O CI inclui testes com serviço simulado para instalação, preferência anterior, remoção externa, aprovação pendente, erro e instâncias auxiliares. No macOS 26.6, a atualização local da build 97 registrou o item. A lista do sistema mostrou o timbr, o controle permaneceu desligado depois de desativar e reabrir o app e voltou a funcionar após reativação. Interromper a revisão da introdução e reabrir o app manteve a configuração e deixou a janela fechada. O `./scripts/ci_check.sh` passou, inclusive os 20 ciclos de encerramento forçado. A saída e a entrada reais na conta ainda precisam de validação.
+
+**Próximo passo.** Conferir a publicação do instalador e do manifesto do canal beta. Testar uma nova sessão do macOS com o item ligado e desligado conforme o [ADR-0028](../07-decisoes/ADR-0028-abrir-ao-iniciar-sessao.md#verificação).
 
 ### 2026-12-22 · Apresentação pública e evidências da beta
 

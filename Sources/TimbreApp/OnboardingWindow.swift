@@ -14,6 +14,7 @@ public enum OnboardingStep: Int, CaseIterable, Identifiable {
 
 public struct OnboardingWindow: View {
     @ObservedObject var appState: AppState
+    @State private var openAtLogin = true
     @State private var step: OnboardingStep = {
         // Design review: `--onboarding-step 2` opens straight on that step.
         let a = ProcessInfo.processInfo.arguments
@@ -196,6 +197,8 @@ public struct OnboardingWindow: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
 
+            LoginItemRow(item: appState.loginItem, language: appState.language, initialChoice: $openAtLogin)
+
             Text(appState.t("onboard.ready.hint"))
                 .type(TimbreTypography.monoValue)
                 .foregroundStyle(colors.ink_muted)
@@ -237,11 +240,11 @@ public struct OnboardingWindow: View {
 
             case .ready:
                 Button(appState.t("onboard.finish_menubar")) {
-                    appState.completeOnboarding(openStudio: false)
+                    appState.completeOnboarding(openStudio: false, openAtLogin: openAtLogin)
                 }
                 .buttonStyle(.t(.secondary))
                 Button(appState.t("onboard.open_studio")) {
-                    appState.completeOnboarding(openStudio: true)
+                    appState.completeOnboarding(openStudio: true, openAtLogin: openAtLogin)
                 }
                 .buttonStyle(.t(.primary))
                 .keyboardShortcut(.defaultAction)

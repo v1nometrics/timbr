@@ -16,7 +16,19 @@ O timbr requer um Mac com Apple Silicon e macOS 15 ou posterior. A primeira vers
 
 Os botões do timbr abrem a lista da permissão. Se precisar chegar até ela manualmente, comece em **Ajustes do Sistema → Privacidade e Segurança** e escolha a categoria da tabela. O timbr processa áudio localmente.
 
-### Se você já usa uma beta sem notarização
+## Abrir ao iniciar sessão
+
+No último passo da introdução, **Abrir ao iniciar sessão** vem ligado. Ao concluir, o timbr pede ao macOS para abrir em segundo plano quando você entrar na sua conta. O Estúdio fica fechado. Se você já tinha concluído a introdução em uma versão anterior, abra a nova versão em **Aplicativos** uma vez para aplicar o padrão.
+
+[Veja a opção na introdução](images/login-intro.png).
+
+Para mudar, abra **Estúdio → Ajustes → Geral → Abrir ao iniciar sessão**. O botão **Itens de Início** leva à lista do macOS. Se o sistema pedir aprovação, permita a abertura do timbr nessa lista e volte ao Estúdio para conferir. As permissões de áudio e Acessibilidade continuam separadas.
+
+![Ajustes do timbr com Abrir ao iniciar sessão ligado e o botão Itens de Início](images/login-settings.png)
+
+**Sair** encerra o timbr até você abri-lo de novo ou iniciar outra sessão com a opção ligada. Se desativar a opção no app ou remover o item no macOS, as atualizações seguintes respeitarão sua escolha.
+
+## Se você já usa uma beta sem notarização
 
 A primeira troca de assinatura para Developer ID pode exigir aprovação de permissões uma vez. Para um DMG beta que você já decidiu testar e baixou da página oficial, abra primeiro a cópia de **Aplicativos**. Se o macOS bloquear a abertura, o botão **Abrir Mesmo Assim** aparece em **Ajustes do Sistema → Privacidade e Segurança**, no fim da seção **Segurança**, após a tentativa. A Apple documenta esse fluxo no [guia do macOS](https://support.apple.com/102445). O controle dessa tela pertence ao macOS.
 

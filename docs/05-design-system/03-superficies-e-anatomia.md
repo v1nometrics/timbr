@@ -127,12 +127,12 @@ Painel de 348 pt num `NSPopover` ancorado ao `NSStatusItem` (`MenuBarIconControl
 | Mixer | KPIs + volumes por fonte | Saídas (padrão, espelho, atraso, impedância do M4), Entrada (microfone, mudo global, ducking) |
 | Equalizador | Curva + métricas + Gosto (4 controles) ou Filtros (tabela Pro-Q) | Correção do fone · Comparar às cegas + treinador · Descreva o som (IA) |
 | Observatório | Caminho do sinal com marcas de origem + KPIs medidos | Espectro real · driver do fone · Guardião · linha do tempo |
-| Ajustes | Aparência · Notch · Permissões · Navegadores · Dados | — |
+| Ajustes | Geral (início de sessão, idioma e tema) · Notch | Permissões · Navegadores · Atualizações · Dados |
 | Sobre | Marca, propósito, código-fonte, apoiar | Versão, licença, motor, privacidade |
 
 ## 4. Introdução
 
-Janela escura de 720×520 com barra de título transparente, quatro passos com indicador de progresso em cápsulas, sem decoração (os círculos "atmosféricos" da v1 foram removidos por parecerem template). Idioma em `TSegmented`; botões `TButtonStyle`.
+Janela escura de 720×640 com barra de título transparente, quatro passos com indicador de progresso em cápsulas, sem decoração (os círculos "atmosféricos" da v1 foram removidos por parecerem template). O idioma usa `TSegmented` e os botões usam `TButtonStyle`. No último passo, o controle `TSwitch` de **Abrir ao iniciar sessão** aparece antes dos atalhos. O rodapé permanece visível durante a rolagem.
 
 ### Refinamentos de Console e Metrologia (`audiocn`)
 

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 import SwiftUI
 import AppKit
+import Carbon
 import Combine
 import TimbreCore
 import TimbreEngine
@@ -116,7 +117,10 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
         appState.dismissOnboardingHandler = { [weak self] in
             self?.closeOnboarding()
         }
-        appState.start()
+        let event = NSAppleEventManager.shared().currentAppleEvent
+        let launchedAtLogin = event?.eventID == kAEOpenApplication &&
+            event?.paramDescriptor(forKeyword: keyAEPropData)?.enumCodeValue == keyAELaunchedAsLogInItem
+        appState.start(launchedAtLogin: launchedAtLogin)
         notchController = NotchPanelController(appState: appState)
         menuBarIcon = MenuBarIconController(delegate: self, appState: appState)
         appState.$devices

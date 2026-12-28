@@ -243,7 +243,29 @@ extension TimbreStrings {
         // Settings
         "ui.settings.title": [.ptBR: "Ajustes", .es: "Ajustes", .en: "Settings"],
         "ui.settings.summary": [.ptBR: "Preferências de interface, integrações, permissões e armazenamento local.", .es: "Preferencias de interfaz, integraciones, permisos y almacenamiento local.", .en: "Interface preferences, integrations, permissions, and local storage."],
-        "ui.settings.appearance": [.ptBR: "Aparência", .es: "Apariencia", .en: "Appearance"],
+        "ui.settings.general": [.ptBR: "Geral", .es: "General", .en: "General"],
+        "ui.login.title": [.ptBR: "Abrir ao iniciar sessão", .es: "Abrir al iniciar sesión", .en: "Open at login"],
+        "ui.login.detail": [
+            .ptBR: "O timbr inicia em segundo plano, sem abrir o Estúdio.",
+            .es: "timbr se inicia en segundo plano, sin abrir el Estudio.",
+            .en: "timbr starts in the background without opening Studio."
+        ],
+        "ui.login.items": [.ptBR: "Itens de Início", .es: "Ítems de inicio", .en: "Login Items"],
+        "ui.login.approval": [
+            .ptBR: "Para ativar, permita que o timbr abra nos Itens de Início do Mac.",
+            .es: "Para activarlo, permite que timbr se abra en Ítems de inicio del Mac.",
+            .en: "Allow timbr to open in your Mac’s Login Items."
+        ],
+        "ui.login.failed": [
+            .ptBR: "O macOS não confirmou a alteração. Tente novamente ou confira os Itens de Início.",
+            .es: "macOS no confirmó el cambio. Inténtalo de nuevo o revisa los ítems de inicio.",
+            .en: "macOS didn’t confirm the change. Try again or check Login Items."
+        ],
+        "ui.login.install": [
+            .ptBR: "Abra o timbr pela pasta Aplicativos para configurar esta opção.",
+            .es: "Abre timbr desde la carpeta Aplicaciones para configurar esta opción.",
+            .en: "Open timbr from Applications to change this setting."
+        ],
         "ui.settings.language": [.ptBR: "Idioma", .es: "Idioma", .en: "Language"],
         "ui.settings.studio_theme": [.ptBR: "Tema do Estúdio", .es: "Tema del Estudio", .en: "Studio theme"],
         "ui.settings.studio_theme_sub": [.ptBR: "Aplica-se à janela do Estúdio. A superfície do notch permanece sempre preta.", .es: "Se aplica a la ventana del Estudio. La superficie del notch permanece siempre negra.", .en: "Applies to the Studio window. The notch surface stays black."],

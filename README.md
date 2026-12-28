@@ -17,6 +17,7 @@ The browser demo works without audio access. The screenshots show native SwiftUI
 
 **Apple silicon · macOS 15 or later.** The [DMGs on GitHub](https://github.com/v1nometrics/timbr/releases) are development builds with ad hoc signatures. A Developer ID–signed, Apple-notarized release is still pending. The app checks GitHub Releases for updates.
 
+- After setup, timbr opens in the background when you log in to your Mac. Change **Open at login** in **Studio → Settings → General**.
 - The [mixer](docs/images/mixer.png) and EQ use macOS system audio recording permission. Accessibility lets timbr handle the volume and brightness keys. [Installation guide in Portuguese](docs/instalacao.md).
 - Studio offers four, five or ten bands and a parametric mode. The graph separates headphone correction, personal adjustments and the combined response.
 - Routing each app to a different device is still open. The [resilience audit](docs/08-registro/auditoria-resiliencia-2026-11-23.md) tracks recovery after audio service restarts and sleep.
