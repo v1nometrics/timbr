@@ -11,6 +11,8 @@ O **timbr** reúne mixer por aplicativo, equalizador paramétrico e um observat�
 
 **Apple Silicon · macOS 15 ou superior.** Os [DMGs](https://github.com/v1nometrics/timbr/releases) são betas de desenvolvimento com assinatura ad hoc. A versão com Developer ID e notarização da Apple segue pendente. O app consulta o GitHub Releases para verificar atualizações.
 
+Ao iniciar sessão no Mac, o timbr abre em segundo plano. Você pode desativar **Abrir ao iniciar sessão** no fim da introdução ou em **Estúdio → Ajustes → Geral**.
+
 As imagens do notch, do [mixer](docs/images/mixer.png) e do equalizador mostram as interfaces nativas em SwiftUI com fontes e ajustes de exemplo. A demonstração no navegador não acessa o áudio do computador.
 
 [Instalação e permissões](docs/instalacao.md) · [Estado atual](#estado-atual) · [Compilação e testes](#compilar-e-testar) · [Arquitetura](#arquitetura) · [Documentação](#documentação) · [Contribuir](CONTRIBUTING.md)
@@ -47,7 +49,7 @@ Ganho Float64        │
 
 ## Estado atual
 
-A versão em desenvolvimento já permite uso diário. As [27 decisões registradas](docs/07-decisoes/README.md) explicam as escolhas de arquitetura. Os testes e as medições abaixo seguem os [critérios de evidência do projeto](AGENTS.md).
+A versão em desenvolvimento já permite uso diário. As [decisões registradas](docs/07-decisoes/README.md) explicam as escolhas de arquitetura. Os testes e as medições abaixo seguem os [critérios de evidência do projeto](AGENTS.md).
 
 ### O que funciona hoje (comprovado)
 
@@ -194,7 +196,7 @@ timbr/
 | **04 · Engenharia** | Arquitetura, DSP `Float64`, abas, Observatório, IA, segurança e RNFs | [Arquitetura Geral](docs/04-engenharia/arquitetura-geral.md) · [Motor DSP](docs/04-engenharia/motor-dsp-e-precisao.md) · [Roteamento & Abas](docs/04-engenharia/roteamento-e-abas.md) · [Observatório & Guardião](docs/04-engenharia/observatorio-e-guardiao.md) · [Inteligência & A/B](docs/04-engenharia/inteligencia-e-personalizacao.md) · [Segurança & Distribuição](docs/04-engenharia/seguranca-privacidade-distribuicao.md) · [RNFs](docs/04-engenharia/requisitos-nao-funcionais.md) |
 | **05 · Design System** | Sistema acromático editorial, tokens JSON, motion nativo e primitivas `audiocn` | [Bíblia do Design System](docs/05-design-system/00-biblia-do-design-system.md) · [Fundações & Tokens](docs/05-design-system/01-fundacoes-tokens.md) · [Motion & Física](docs/05-design-system/02-motion-e-fisica.md) · [Superfícies](docs/05-design-system/03-superficies-e-anatomia.md) · [Componentes Áudio](docs/05-design-system/04-componentes-e-visualizacao-audio.md) · [Assets & Refs](docs/05-design-system/05-assets-iconografia-e-referencias.md) |
 | **06 · Plano** | Experimentos (`E-01`–`E-17`), roadmap, testes objetivos e aceite | [Experimentos](docs/06-plano/plano-de-experimentos.md) · [Roadmap & Backlog](docs/06-plano/roadmap-e-backlog.md) · [Estratégia de Testes](docs/06-plano/estrategia-de-testes.md) · [Critérios de Aceitação](docs/06-plano/criterios-de-aceitacao.md) |
-| **07 · Decisões** | Architecture Decision Records | [Índice de ADRs (`ADR-0001`–`ADR-0027`)](docs/07-decisoes/README.md) |
+| **07 · Decisões** | Architecture Decision Records | [Índice de ADRs (`ADR-0001`–`ADR-0028`)](docs/07-decisoes/README.md) |
 | **08 · Registro** | Progresso, E2E, compatibilidade, hipóteses, riscos e auditorias | [Progresso](docs/08-registro/progresso.md) · [E2E Volume por App](docs/08-registro/teste-e2e-volume-por-app-2026-11-22.md) · [Compatibilidade](docs/08-registro/compatibilidade-apps-2026-11-22.md) · [Auditoria de Animações](docs/08-registro/auditoria-animacoes-2026-11-23.md) · [Auditoria de Resiliência](docs/08-registro/auditoria-resiliencia-2026-11-23.md) · [Hipóteses](docs/08-registro/hipoteses.md) · [Descobertas](docs/08-registro/descobertas.md) · [Riscos](docs/08-registro/riscos-e-mitigacoes.md) |
 | **09 · Open Source** | BOM, isolamento de licenças e governança | [Inventário & BOM](docs/09-open-source/inventario-e-classificacao.md) · [Estratégia OSS](docs/09-open-source/estrategia-open-source.md) |
 | **10 · Referências** | Bibliografia mestra e taxonomia de evidências | [Referências e Evidências](docs/10-referencias/referencias-e-evidencias.md) |

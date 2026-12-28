@@ -2,6 +2,12 @@
 
 > Fatos relevantes descobertos durante pesquisa e execução, com data, fonte e impacto no plano.
 
+## 2026-12-28 · Itens de Início e introdução (ADR-0028)
+
+**Comprovado no macOS 26.6.** A cópia assinada localmente em Aplicativos apareceu em **Abrir no Início da Sessão**. O atalho nativo abriu **Itens de Início de Sessão e Extensões**. Desativar pelo Estúdio e reabrir o app manteve a opção desligada.
+
+**Comprovado na versão anterior.** Repetir a introdução gravava `onboardingCompleted = 0` antes de o usuário concluir a revisão. Interromper a revisão fazia a janela reaparecer no lançamento seguinte. A revisão agora mantém o estado de conclusão já gravado.
+
 ## 2026-11-23 · Quanto o macOS demora para dizer que o áudio parou (ADR-0021)
 
 1. **`IsRunningOutput` atrasa 2,1 s (stop) a 7,4 s (pause) em `NSSound`, ~3,7–4,1 s no Spotify (Comprovado / estimado).** `IsRunning` e `DeviceIsRunningSomewhere` viram falsos junto. O HAL não notifica a mudança para falso.

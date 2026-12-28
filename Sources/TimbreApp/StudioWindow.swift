@@ -1931,7 +1931,11 @@ private struct SettingsPage: View {
             PageHeader(index: appState.t("nav.settings"), title: appState.t("ui.settings.title"), summary: appState.t("ui.settings.summary")) { EmptyView() }
                 .padding(.bottom, -28)
 
-            group("01", appState.t("ui.settings.appearance")) {
+            group("01", appState.t("ui.settings.general")) {
+                LoginItemRow(item: appState.loginItem, language: appState.language)
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 12)
+                Hairline().padding(.leading, 20)
                 row(appState.t("ui.settings.language"), nil) {
                     TSegmented(options: TimbreLanguage.allCases.map { ($0, $0.displayName) }, selection: $appState.language)
                 }

@@ -31,3 +31,4 @@ Uma decisão **Proposta** só passa a **Aceita** quando (a) aprovada na revisão
 | [ADR-0025](ADR-0025-ilha-refinada-e-marca-sem-ponto.md) | Ícone definitivo *Ilha refinada* e marca `timbr` sem ponto | **Aceito** | — |
 | [ADR-0026](ADR-0026-atualizacoes-github-releases.md) | Atualizações oficiais automáticas via GitHub Releases (`update-manifest.json` + SHA-256 + troca atômica), sem telemetria | **Aceito** | — |
 | [ADR-0027](ADR-0027-luz-de-borda-e-concentricidade.md) | Notch continua preto absoluto, com luz de borda inferior enquanto aberto; lente nos controles e raios concêntricos (vidro sem translucidez) | **Aceito** | — |
+| [ADR-0028](ADR-0028-abrir-ao-iniciar-sessao.md) | Abrir ao iniciar sessão pelo serviço nativo do macOS, com preferência reversível | **Aceito** | — |

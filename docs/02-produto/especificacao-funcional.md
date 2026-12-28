@@ -138,6 +138,10 @@ Por destino, um diagrama horizontal: **Fontes** (ícones e níveis) → **Mixer*
 
 Nunca pedir permissão no primeiro start sem contexto. Toda tela de permissão diz o que **não** fazemos (não gravamos, não enviamos).
 
+### 10.1. Início de sessão no Mac
+
+**Abrir ao iniciar sessão** vem ligado no último passo da introdução. A cópia instalada registra o app ao concluir esse passo ou na primeira abertura após atualizar de uma versão anterior ao recurso. O timbr inicia em segundo plano na conta do usuário. **Estúdio → Ajustes → Geral** mostra o estado do macOS, permite desativar a abertura e leva diretamente a **Itens de Início**. Uma desativação persiste entre versões ([ADR-0028](../07-decisoes/ADR-0028-abrir-ao-iniciar-sessao.md)).
+
 ## 11. Atalhos padrão (editáveis)
 
 | Ação | Atalho |

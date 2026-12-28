@@ -177,6 +177,10 @@ public final class AppState: ObservableObject {
     public let mediaKeyTap = MediaKeyTap()
     public let hotKeyManager = GlobalHotKeyManager()
     public let gpTrainer = PairwiseGPTrainer()
+    // Double-dash arguments select review and test modes, including standalone UI probes.
+    public let loginItem = LoginItemController(
+        auxiliary: ProcessInfo.processInfo.arguments.dropFirst().contains { $0.hasPrefix("--") }
+    )
     public let updater = AppUpdater()
     private var updaterWatch: AnyCancellable?
     public private(set) var store: SQLiteStore?
@@ -374,7 +378,7 @@ public final class AppState: ObservableObject {
         sources.contains { $0.isVoIPExcluded && $0.isPlaying }
     }
 
-    public func start() {
+    public func start(launchedAtLogin: Bool = false) {
         guard !started else { return }
         started = true
 
@@ -415,12 +419,12 @@ public final class AppState: ObservableObject {
             }
             self.recentEvents = db.loadRecentEvents(limit: 80)
             let completed = db.getKV("onboardingCompleted") == "1"
-            self.needsOnboarding = !completed && !isSmoke
-        } else {
-            self.needsOnboarding = !isSmoke
+            self.needsOnboarding = !completed
+            if completed { loginItem.applyDefaultIfNeeded() }
         }
 
-        if isSmoke {
+        // A login launch must never raise the setup window, even if the store is unavailable.
+        if isSmoke || launchedAtLogin {
             self.needsOnboarding = false
             self.showOnboarding = false
         }
@@ -503,10 +507,11 @@ public final class AppState: ObservableObject {
         }
     }
 
-    public func completeOnboarding(openStudio: Bool) {
+    public func completeOnboarding(openStudio: Bool, openAtLogin: Bool) {
         needsOnboarding = false
         showOnboarding = false
         try? store?.setKV("onboardingCompleted", value: "1")
+        loginItem.applyDefaultIfNeeded(enabled: openAtLogin)
         try? store?.setKV("language", value: language.rawValue)
         dismissOnboardingHandler?()
         logEvent(category: "onboarding", message: "First-run introduction completed")
@@ -518,7 +523,7 @@ public final class AppState: ObservableObject {
     public func replayOnboarding() {
         needsOnboarding = true
         showOnboarding = true
-        try? store?.setKV("onboardingCompleted", value: "0")
+        // Reviewing the tutorial must not turn the next launch into a first run.
         presentOnboardingHandler?()
     }
 
